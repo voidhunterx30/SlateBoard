@@ -1,0 +1,149 @@
+<resources>
+    <string name="app_name">SlateBoard</string>
+
+    <!-- Top Bar & Navigation -->
+    <string name="cd_open_boards">Open saved boards library</string>
+    <string name="cd_undo">Undo last stroke</string>
+    <string name="cd_redo">Redo last stroke</string>
+    <string name="cd_palm_rejection">Toggle stylus-only palm rejection</string>
+    <string name="cd_board_background">Change canvas background and grid</string>
+    <string name="cd_import_media">Import PPTX, PDF, or PNG images</string>
+    <string name="cd_export_share">Export and share annotated slides</string>
+    <string name="cd_settings">Open writing and broadcast settings</string>
+    <string name="cd_focus_mode">Toggle clean broadcast mode</string>
+    <string name="cd_show_tools">Show toolbar</string>
+    <string name="cd_prev_slide">Previous slide</string>
+    <string name="cd_next_slide">Next slide</string>
+    <string name="cd_open_slide_tray">Open slide strip</string>
+    <string name="cd_add_slide">Add blank slide</string>
+    <string name="cd_reset_zoom">Reset zoom to fit screen</string>
+    <string name="cd_live_timer">Toggle class timer</string>
+
+    <!-- Tools -->
+    <string name="tool_select">Hand &amp; Select</string>
+    <string name="tool_fountain">Smooth Pen</string>
+    <string name="tool_ballpoint">Fine Pen</string>
+    <string name="tool_chalk">Chalk Brush</string>
+    <string name="tool_highlighter">Highlighter</string>
+    <string name="tool_eraser">Eraser</string>
+    <string name="tool_shape">Shapes</string>
+    <string name="tool_text">Text</string>
+    <string name="tool_laser">Laser Pointer</string>
+    <string name="cd_color_studio">Open full color picker</string>
+    <string name="cd_stroke_size">Adjust stroke width</string>
+
+    <!-- Eraser Modes -->
+    <string name="eraser_stroke">Stroke Eraser</string>
+    <string name="eraser_precision">Precision Eraser</string>
+    <string name="action_clear_ink">Clear Ink on Slide</string>
+
+    <!-- Shapes -->
+    <string name="shape_line">Line</string>
+    <string name="shape_dashed">Dashed</string>
+    <string name="shape_arrow">Arrow</string>
+    <string name="shape_double_arrow">Double Arrow</string>
+    <string name="shape_rect">Rectangle</string>
+    <string name="shape_round_rect">Rounded</string>
+    <string name="shape_ellipse">Circle</string>
+    <string name="shape_triangle">Triangle</string>
+    <string name="shape_right_triangle">Right Tri</string>
+    <string name="shape_axes">X-Y Axes</string>
+    <string name="shape_fill_toggle">Soft Fill</string>
+
+    <!-- Canvas Surfaces -->
+    <string name="surface_chalk">Studio Chalk</string>
+    <string name="surface_obsidian">Obsidian Dark</string>
+    <string name="surface_paper">Pure Paper</string>
+    <string name="surface_ivory">Warm Ivory</string>
+    <string name="surface_blueprint">Blueprint</string>
+
+    <!-- Grid Patterns -->
+    <string name="grid_blank">Blank</string>
+    <string name="grid_dots">Dots</string>
+    <string name="grid_graph">Graph</string>
+    <string name="grid_ruled">Ruled</string>
+    <string name="grid_isometric">Isometric</string>
+    <string name="grid_axes">Axes</string>
+
+    <!-- Import / Export Sheet -->
+    <string name="import_title">Import to Board</string>
+    <string name="import_subtitle">Zero-permission native file &amp; photo import</string>
+    <string name="import_pptx_pdf_title">Import PPTX or PDF Slides</string>
+    <string name="import_pptx_pdf_desc">Each slide renders cleanly as a high-res annotated page</string>
+    <string name="import_png_slides_title">Import Images as New Slides</string>
+    <string name="import_png_slides_desc">Pick PNG/JPG slide exports to add one per page</string>
+    <string name="import_png_overlay_title">Place Image on Current Slide</string>
+    <string name="import_png_overlay_desc">Drop movable diagrams, formulas, or screenshots onto canvas</string>
+    <string name="import_sample_deck_title">Load Sample Lesson Deck</string>
+    <string name="import_sample_deck_desc">Try annotating 4 ready-made physics &amp; calculus slides</string>
+    <string name="importing_slides">Importing slides…</string>
+
+    <string name="export_title">Export &amp; Share Notes</string>
+    <string name="export_subtitle">Save crisp annotated visuals for your students</string>
+    <string name="export_current_png">Current Slide (PNG)</string>
+    <string name="export_current_png_desc">Save 1920×1080 image to Photos &amp; share</string>
+    <string name="export_deck_pdf">Full Lesson Deck (PDF)</string>
+    <string name="export_deck_pdf_desc">Combine all annotated slides into one crisp PDF</string>
+    <string name="export_share_png">Share Current Slide</string>
+    <string name="export_share_pdf">Share Full Deck PDF</string>
+
+    <!-- Boards Library -->
+    <string name="boards_title">Your Boards</string>
+    <string name="boards_new">New Board</string>
+    <string name="boards_rename">Rename</string>
+    <string name="boards_duplicate">Duplicate</string>
+    <string name="boards_delete">Delete</string>
+    <string name="boards_delete_confirm">Delete this board and its slides?</string>
+
+    <!-- Text Dialog -->
+    <string name="text_editor_title">Add Text / Equation</string>
+    <string name="text_editor_hint">Type heading, note, or equation…</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_done">Done</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_save">Save</string>
+    <string name="action_close">Close</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Studio &amp; Stylus Settings</string>
+    <string name="setting_palm_rejection">Stylus-Only Mode (Palm Rejection)</string>
+    <string name="setting_palm_rejection_desc">Draw only with stylus; fingers pan &amp; zoom safely</string>
+    <string name="setting_pressure">Pressure Sensitivity</string>
+    <string name="setting_pressure_desc">Vary line thickness dynamically with pen pressure</string>
+    <string name="setting_smoothing">Curve Smoothing</string>
+    <string name="setting_smoothing_desc">Smooth jitter for cleaner live equations</string>
+    <string name="setting_hover_cursor">Stylus Hover Ring</string>
+    <string name="setting_hover_cursor_desc">Show exact nib size while hovering over screen</string>
+    <string name="setting_keep_screen_on">Keep Screen Awake</string>
+    <string name="setting_keep_screen_on_desc">Prevent sleep while screen-sharing live classes</string>
+    <string name="setting_show_timer">Show Class Timer</string>
+    <string name="setting_show_timer_desc">Display subtle stopwatch in the top bar</string>
+    <string name="setting_stage_frame">16:9 Broadcast Guide</string>
+    <string name="setting_stage_frame_desc">Frame a crisp 16:9 slide stage for YouTube Live</string>
+
+    <!-- Color Studio -->
+    <string name="color_studio_title">Color Studio</string>
+    <string name="color_opacity">Opacity</string>
+    <string name="color_hex_label">Hex</string>
+    <string name="color_custom_add">Pin</string>
+    <string name="color_recent">Saved Swatches</string>
+
+    <!-- Hints & Feedback -->
+    <string name="hint_stylus_ready">Write directly or import PPTX / PDF / PNG slides</string>
+    <string name="hint_palm_on">Stylus-Only ON • Fingers pan &amp; zoom</string>
+    <string name="slide_tray_title">Slides</string>
+    <string name="slide_blank">Blank</string>
+    <string name="slide_duplicate">Duplicate</string>
+    <string name="slide_clear_ink">Clear Ink</string>
+    <string name="slide_move_left">Move Left</string>
+    <string name="slide_move_right">Move Right</string>
+    <string name="slide_delete">Delete</string>
+    <string name="msg_legacy_ppt_unsupported">Legacy .ppt binary files need conversion. Export as .pptx or .pdf in PowerPoint/Slides and import here.</string>
+    <string name="msg_no_slides_found">No slides were found in the selected file.</string>
+    <string name="msg_import_failed">Could not import file. Try .pptx, .pdf, or PNG/JPG images.</string>
+    <string name="msg_board_created">New board created</string>
+    <string name="msg_ink_cleared">Slide ink cleared</string>
+    <string name="msg_saved_png">Saved slide PNG to Pictures/SlateBoard</string>
+    <string name="msg_saved_pdf">Saved lecture PDF to Documents/SlateBoard</string>
+</resources>
