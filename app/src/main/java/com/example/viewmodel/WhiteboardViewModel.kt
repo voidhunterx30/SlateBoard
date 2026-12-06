@@ -52,7 +52,7 @@ data class TextDialogState(
     val stageY: Float = 540f,
     val initialText: String = "",
     val fontSize: Float = 46f,
-    val colorArgb: Long = 0xFFF8FAFC,
+    val colorArgb: Long = 0xFF111827,
     val bold: Boolean = false,
     val mono: Boolean = false
 )
@@ -61,7 +61,7 @@ data class WhiteboardUiState(
     val isLoading: Boolean = true,
     val boardId: String = "",
     val boardTitle: String = "Live Session 1",
-    val defaultSurface: CanvasSurface = CanvasSurface.STUDIO_CHALK,
+    val defaultSurface: CanvasSurface = CanvasSurface.PURE_PAPER,
     val defaultGrid: GridPattern = GridPattern.DOTS,
     val slides: List<SlideContent> = emptyList(),
     val activeSlideIndex: Int = 0,
@@ -111,11 +111,11 @@ data class WhiteboardUiState(
     val activeBrush: ToolBrushConfig
         get() = brushConfigs[activeTool]
             ?: brushConfigs[lastPenTool]
-            ?: ToolBrushConfig(0xFFF8FAFC, 6f, 1f)
+            ?: ToolBrushConfig(0xFF111827, 6f, 1f)
 
     val activeColorArgb: Long
         get() = when (activeTool) {
-            DrawingTool.ERASER, DrawingTool.SELECT -> brushConfigs[lastPenTool]?.colorArgb ?: 0xFFF8FAFC
+            DrawingTool.ERASER, DrawingTool.SELECT -> brushConfigs[lastPenTool]?.colorArgb ?: 0xFF111827
             else -> activeBrush.colorArgb
         }
 
@@ -124,12 +124,12 @@ data class WhiteboardUiState(
 
     companion object {
         fun defaultBrushConfigs(): Map<DrawingTool, ToolBrushConfig> = mapOf(
-            DrawingTool.FOUNTAIN_PEN to ToolBrushConfig(0xFFF8FAFC, 6.5f, 1f),
-            DrawingTool.BALLPOINT_PEN to ToolBrushConfig(0xFFF8FAFC, 4.5f, 1f),
-            DrawingTool.CHALK_PEN to ToolBrushConfig(0xFFFFD166, 10f, 0.95f),
+            DrawingTool.FOUNTAIN_PEN to ToolBrushConfig(0xFF111827, 6.5f, 1f),
+            DrawingTool.BALLPOINT_PEN to ToolBrushConfig(0xFF111827, 4.5f, 1f),
+            DrawingTool.CHALK_PEN to ToolBrushConfig(0xFF2563EB, 10f, 0.95f),
             DrawingTool.HIGHLIGHTER to ToolBrushConfig(0xFFFDE047, 36f, 0.95f),
-            DrawingTool.SHAPE to ToolBrushConfig(0xFF38BDF8, 5.5f, 1f),
-            DrawingTool.TEXT to ToolBrushConfig(0xFFF8FAFC, 46f, 1f),
+            DrawingTool.SHAPE to ToolBrushConfig(0xFF2563EB, 5.5f, 1f),
+            DrawingTool.TEXT to ToolBrushConfig(0xFF111827, 46f, 1f),
             DrawingTool.LASER to ToolBrushConfig(0xFFFF3B30, 14f, 1f),
         )
     }
@@ -175,7 +175,17 @@ class WhiteboardViewModel(application: Application) : AndroidViewModel(applicati
         }
         viewModelScope.launch {
             val lastId = settingsStore.getLastBoardId()
-            val loaded = repository.loadOrCreateInitialBoard(lastId)
+            var loaded = repository.loadOrCreateInitialBoard(lastId)
+            val needsLightMigration = settingsStore.consumeNeedsLightDefaultMigration()
+            if (needsLightMigration &&
+                loaded.defaultSurface == CanvasSurface.STUDIO_CHALK &&
+                loaded.slides.size == 1 &&
+                loaded.slides[0].isEmpty &&
+                loaded.slides[0].surfaceOverride == null
+            ) {
+                repository.updateBoardStyle(loaded.id, CanvasSurface.PURE_PAPER, loaded.defaultGrid)
+                loaded = loaded.copy(defaultSurface = CanvasSurface.PURE_PAPER)
+            }
             applyLoadedBoard(loaded)
         }
     }

@@ -79,14 +79,14 @@ class BoardRepository(
             }
             createBoard(
                 title = "Live Session 1",
-                surface = CanvasSurface.STUDIO_CHALK,
+                surface = CanvasSurface.PURE_PAPER,
                 grid = GridPattern.DOTS
             )
         }
 
     suspend fun createBoard(
         title: String,
-        surface: CanvasSurface = CanvasSurface.STUDIO_CHALK,
+        surface: CanvasSurface = CanvasSurface.PURE_PAPER,
         grid: GridPattern = GridPattern.DOTS
     ): LoadedBoard = withContext(Dispatchers.IO) {
         val now = System.currentTimeMillis()

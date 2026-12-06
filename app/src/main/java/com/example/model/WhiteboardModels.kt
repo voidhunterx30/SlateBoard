@@ -71,9 +71,9 @@ enum class CanvasSurface(
         isDark = true
     ),
     PURE_PAPER(
-        colorArgb = 0xFFFAF9F5,
-        gridLineArgb = 0x221E293B,
-        outerSurroundArgb = 0xFFE5E3DC,
+        colorArgb = 0xFFFFFFFF,
+        gridLineArgb = 0x1F0F172A,
+        outerSurroundArgb = 0xFFECEEF2,
         isDark = false
     ),
     WARM_IVORY(
@@ -91,7 +91,7 @@ enum class CanvasSurface(
 
     companion object {
         fun fromName(name: String?): CanvasSurface =
-            entries.firstOrNull { it.name == name } ?: STUDIO_CHALK
+            entries.firstOrNull { it.name == name } ?: PURE_PAPER
     }
 }
 

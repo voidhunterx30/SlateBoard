@@ -29,6 +29,7 @@ class SettingsStore(private val context: Context) {
         val SHOW_STAGE_FRAME = booleanPreferencesKey("show_stage_frame")
         val SAVED_COLORS = stringPreferencesKey("saved_colors")
         val LAST_BOARD_ID = stringPreferencesKey("last_board_id")
+        val MIGRATED_LIGHT_DEFAULT = booleanPreferencesKey("migrated_light_default")
     }
 
     val settingsFlow: Flow<StudioSettings> = context.slatePrefsDataStore.data.map { prefs ->
@@ -55,6 +56,15 @@ class SettingsStore(private val context: Context) {
 
     suspend fun setLastBoardId(boardId: String) {
         context.slatePrefsDataStore.edit { it[Keys.LAST_BOARD_ID] = boardId }
+    }
+
+    suspend fun consumeNeedsLightDefaultMigration(): Boolean {
+        val done = context.slatePrefsDataStore.data.map { it[Keys.MIGRATED_LIGHT_DEFAULT] ?: false }.first()
+        if (!done) {
+            context.slatePrefsDataStore.edit { it[Keys.MIGRATED_LIGHT_DEFAULT] = true }
+            return true
+        }
+        return false
     }
 
     suspend fun updateSettings(transform: (StudioSettings) -> StudioSettings) {

@@ -382,7 +382,7 @@ private fun CreateBoardDialog(
     onCreate: (String, CanvasSurface, GridPattern) -> Unit
 ) {
     var title by remember { mutableStateOf(suggestedTitle) }
-    var surface by remember { mutableStateOf(CanvasSurface.STUDIO_CHALK) }
+    var surface by remember { mutableStateOf(CanvasSurface.PURE_PAPER) }
     var grid by remember { mutableStateOf(GridPattern.DOTS) }
 
     AlertDialog(

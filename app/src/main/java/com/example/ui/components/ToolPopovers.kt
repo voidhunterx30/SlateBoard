@@ -455,10 +455,10 @@ fun SurfaceAndGridPopover(
     modifier: Modifier = Modifier
 ) {
     val surfaces = listOf(
-        CanvasSurface.STUDIO_CHALK to stringResource(R.string.surface_chalk),
-        CanvasSurface.OBSIDIAN to stringResource(R.string.surface_obsidian),
         CanvasSurface.PURE_PAPER to stringResource(R.string.surface_paper),
         CanvasSurface.WARM_IVORY to stringResource(R.string.surface_ivory),
+        CanvasSurface.STUDIO_CHALK to stringResource(R.string.surface_chalk),
+        CanvasSurface.OBSIDIAN to stringResource(R.string.surface_obsidian),
         CanvasSurface.BLUEPRINT to stringResource(R.string.surface_blueprint),
     )
     val grids = listOf(
